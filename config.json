@@ -1,0 +1,322 @@
+{
+  "mode": "paper",
+  "paper_start_usdt": 100,
+  "risk": {
+    "risk_per_trade_pct": 1.5,
+    "risk_stretch": 1.2,
+    "max_open_positions": 16,
+    "max_total_risk_pct": 15.0,
+    "max_position_pct": 60.0,
+    "max_gross_exposure_pct": 300.0,
+    "daily_loss_cap_pct": 6.0,
+    "max_drawdown_halt_pct": 50.0,
+    "futures_leverage": 3,
+    "futures_longs": true,
+    "min_trade_usdt": 6.0,
+    "halt_hours_after_news_shock": 24,
+    "max_short_positions": 8
+  },
+  "earn": {
+    "enabled": true,
+    "reserve_usdt": 10,
+    "reserve_pct": 15,
+    "rebalance_min": 60
+  },
+  "news": {
+    "interval_min": 3,
+    "block_longs_below": -0.5,
+    "block_shorts_above": 0.5,
+    "funding_extreme": 0.001,
+    "llm_interval_min": 30,
+    "llm_check_below": -0.3,
+    "yen_unwind_pct": 3.0
+  },
+  "engine": {
+    "tick_sec": 30,
+    "scan_delay_sec": 45
+  },
+  "web": {
+    "port": 8787
+  },
+  "tunnel": {
+    "provider": "none",
+    "fallback": "none"
+  },
+  "auto_live_min_usdt": 2,
+  "universe": {
+    "majors": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "BNBUSDT"
+    ],
+    "min_quote_volume_usdt": 10000000,
+    "max_symbols": 50,
+    "use_coingecko": true,
+    "btc_ema_fast": 20,
+    "btc_ema_slow": 60
+  },
+  "strategies": {
+    "trend4h": {
+      "module": "strategy_trend",
+      "timeframe": "4h",
+      "universe": "majors",
+      "mode": "shadow",
+      "risk_pct": 1.25,
+      "max_positions": 3,
+      "btc_filter": false,
+      "allow_short": true,
+      "label": "Trend 4h (majors)",
+      "params": {
+        "donchian_entry": 30,
+        "donchian_exit": 15,
+        "ema_fast": 50,
+        "ema_slow": 200,
+        "adx_len": 14,
+        "adx_min": 25,
+        "atr_len": 14,
+        "atr_stop": 2.0,
+        "atr_trail": 3.0,
+        "allow_long": true,
+        "allow_short": true,
+        "exit_on_ema_cross": false,
+        "htf_filter": true,
+        "htf_fast": 20,
+        "htf_slow": 60,
+        "max_atr_pct": 8.0
+      }
+    },
+    "breakout1h": {
+      "module": "strategy_breakout1h",
+      "timeframe": "1h",
+      "universe": "alts",
+      "mode": "off",
+      "risk_pct": 0.75,
+      "max_positions": 3,
+      "btc_filter": true,
+      "allow_short": false,
+      "max_symbols": 40,
+      "label": "Volume breakout 1h (alts)",
+      "params": {
+        "donchian_entry": 72,
+        "donchian_exit": 48,
+        "adx_min": 25,
+        "atr_stop": 2.5,
+        "atr_trail": 4.0,
+        "vol_mult": 2.0,
+        "max_hold_bars": 120
+      }
+    },
+    "momentum1d": {
+      "module": "strategy_momentum",
+      "timeframe": "1d",
+      "universe": "all",
+      "mode": "off",
+      "risk_pct": 1.0,
+      "max_positions": 0,
+      "btc_filter": true,
+      "allow_short": false,
+      "max_symbols": 50,
+      "label": "Momentum rotation 1d",
+      "params": {
+        "lookback": 30,
+        "top_n": 3,
+        "exit_rank": 8,
+        "ema_len": 20,
+        "atr_stop": 3.0,
+        "atr_trail": 4.0,
+        "exit_on_ema_cross": false
+      }
+    },
+    "catalyst": {
+      "module": "strategy_catalyst",
+      "timeframe": "5m",
+      "universe": "all",
+      "mode": "shadow",
+      "risk_pct": 0.75,
+      "max_positions": 1,
+      "btc_filter": false,
+      "allow_short": false,
+      "max_symbols": 50,
+      "label": "News catalyst (fast)"
+    },
+    "catalyst_live": {
+      "module": "strategy_catalyst",
+      "timeframe": "5m",
+      "universe": "all",
+      "mode": "off",
+      "risk_pct": 0.75,
+      "max_positions": 1,
+      "btc_filter": false,
+      "allow_short": false,
+      "max_symbols": 50,
+      "max_loss_usdt": 15,
+      "spot_only": true,
+      "label": "News catalyst LIVE pilot (owner 13 Oct: 0.75% risk, stop 3 / target 6 / 12 h)"
+    },
+    "catalyst_runner": {
+      "module": "strategy_catalyst",
+      "timeframe": "5m",
+      "universe": "all",
+      "mode": "off",
+      "risk_pct": 0.75,
+      "max_positions": 1,
+      "btc_filter": false,
+      "allow_short": false,
+      "max_symbols": 50,
+      "params": {
+        "max_hours": 48,
+        "runner_trail_pct": 10.0,
+        "runner_after_pct": 6.0
+      },
+      "label": "News catalyst runner (paper: break-even + 10% trail from +6%)"
+    },
+    "funding_fade": {
+      "module": "strategy_funding",
+      "timeframe": "4h",
+      "universe": "all",
+      "mode": "off",
+      "risk_pct": 0.75,
+      "max_positions": 2,
+      "btc_filter": false,
+      "allow_short": true,
+      "max_symbols": 50,
+      "label": "Funding-rate fade"
+    },
+    "tsmom1d": {
+      "module": "strategy_tsmom",
+      "timeframe": "1d",
+      "universe": "all",
+      "mode": "off",
+      "risk_pct": 1.0,
+      "max_positions": 12,
+      "btc_filter": false,
+      "allow_short": true,
+      "max_symbols": 30,
+      "max_loss_usdt": 30,
+      "label": "Momentum 30d (top 30, long+short)"
+    },
+    "emacross1d": {
+      "module": "strategy_emacross",
+      "timeframe": "1d",
+      "universe": "perp_top30",
+      "mode": "shadow",
+      "risk_pct": 0.5,
+      "max_positions": 10,
+      "btc_filter": false,
+      "allow_short": true,
+      "max_symbols": 30,
+      "label": "EMA 50/200 cross 1d (lab top-30 perps, long+short, 3 ATR trail, 120 d) PAPER from 19 Oct, review 31 Oct"
+    },
+    "xsrev1d": {
+      "module": "strategy_xsrev",
+      "timeframe": "1d",
+      "universe": "perp_top30",
+      "mode": "shadow",
+      "risk_pct": 0.25,
+      "max_positions": 5,
+      "btc_filter": false,
+      "allow_short": true,
+      "max_symbols": 30,
+      "label": "1-day reversal: short the 5 top 1d gainers (lab top-30 perps, 2 ATR stop, 7 d) PAPER from 19 Oct, review 31 Oct"
+    },
+    "xsrev1d_live": {
+      "module": "strategy_xsrev",
+      "timeframe": "1d",
+      "universe": "perp_top30",
+      "mode": "shadow",
+      "risk_pct": 0.5,
+      "max_positions": 2,
+      "btc_filter": false,
+      "allow_short": true,
+      "max_symbols": 30,
+      "leverage": 2,
+      "max_loss_usdt": 4,
+      "risk_stretch": 2.0,
+      "params": {
+        "max_hold_bars": 10
+      },
+      "label": "1-day reversal LIVE safer version (owner 27 Oct): xsrev1d rules, hold 10 d (params27), 0.5% risk (min lot up to 1%), 2 positions, 2x, pilot stop at -4 USDT"
+    },
+    "emacross1d_live": {
+      "module": "strategy_emacross",
+      "timeframe": "1d",
+      "universe": "perp_top30",
+      "mode": "shadow",
+      "risk_pct": 0.5,
+      "max_positions": 2,
+      "btc_filter": false,
+      "allow_short": true,
+      "max_symbols": 30,
+      "leverage": 2,
+      "max_loss_usdt": 4,
+      "risk_stretch": 2.0,
+      "label": "EMA 50/200 cross LIVE safer version (owner 27 Oct): emacross1d rules, 0.5% risk (min lot up to 1%), 2 positions, 2x, pilot stop at -4 USDT"
+    },
+    "events_live": {
+      "module": "strategy_labmirror",
+      "timeframe": "1h",
+      "universe": "perp_events",
+      "mode": "shadow",
+      "risk_pct": 0.5,
+      "max_positions": 3,
+      "btc_filter": false,
+      "allow_short": true,
+      "leverage": 2,
+      "max_loss_usdt": 4,
+      "risk_stretch": 2.0,
+      "params": {
+        "strategies": [
+          "delist_short",
+          "upbit_fade",
+          "upbit_fade_add6h",
+          "unlock_short"
+        ],
+        "hold_mult": {
+          "upbit_fade": 2,
+          "upbit_fade_add6h": 2
+        }
+      },
+      "label": "Event shorts LIVE safer version (owner 27 Oct): the lab paper runner's delist / Upbit / unlock shorts, Upbit hold 6 d (params27), 0.5% risk (min lot up to 1%), 3 positions, 2x, pilot stop at -4 USDT"
+    },
+    "thursday_live": {
+      "module": "strategy_labmirror",
+      "timeframe": "1h",
+      "universe": "perp_events",
+      "mode": "shadow",
+      "risk_pct": 0.5,
+      "max_positions": 3,
+      "btc_filter": false,
+      "allow_short": true,
+      "leverage": 2,
+      "max_loss_usdt": 4,
+      "risk_stretch": 2.0,
+      "params": {
+        "strategies": [
+          "thursday_short"
+        ]
+      },
+      "label": "Thursday short LIVE safer version (owner 27 Oct): the lab's Thursday 00:00 UTC shorts, first 3 that fit, 0.5% risk (min lot up to 1%), 2x, pilot stop at -4 USDT"
+    }
+  },
+  "earn_optimizer": {
+    "enabled": true,
+    "stables": [
+      "USDT",
+      "USDC",
+      "USD1"
+    ],
+    "min_gain_pct": 2.5,
+    "hold_days": 60,
+    "cost_multiple": 3.0,
+    "stable_checks": 3,
+    "cooldown_days": 30,
+    "trading_reserve_pct": 45,
+    "convert_spread_pct": 0.12
+  },
+  "bnb_float": {
+    "enabled": true,
+    "target_usdt": 10.0,
+    "min_usdt": 2.0
+  }
+}

@@ -1,0 +1,9 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# Runtime data: journals, logs, state, caches
+data/
+__pycache__/
+*.pyc

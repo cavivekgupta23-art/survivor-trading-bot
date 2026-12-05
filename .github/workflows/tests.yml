@@ -1,0 +1,36 @@
+# Offline checks on every push: compile every Python file, then the self-check tests.
+# No secrets and no orders: the tests use fake brokers and recorded numbers.
+name: tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Compile every Python file
+        run: python -m compileall -q engine world tools run.py
+      - name: Self-check tests
+        run: |
+          fail=""
+          for t in tools/test_tsmom.py tools/test_emacross_xsrev.py tools/test_catalyst_runner.py tools/test_disaster_stop.py; do
+            echo "::group::$t"
+            if timeout 300 python "$t"; then echo "PASS $t"; else echo "::error::FAIL $t"; fail="$fail $t"; fi
+            echo "::endgroup::"
+          done
+          if [ -n "$fail" ]; then echo "failed:$fail"; exit 1; fi

@@ -1,0 +1,5 @@
+# Extra packages for the research lab in tools/ (swing_lab, batch2_lab, recent_lab, xs_factor_lab)
+-r requirements.txt
+pandas==3.0.6
+matplotlib
+numba
